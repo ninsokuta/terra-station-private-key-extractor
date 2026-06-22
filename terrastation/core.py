@@ -4,3 +4,9 @@ This module never performs network access. It reads JSON or text backup
 files from a caller-provided base directory, validates BIP39 mnemonic
 phrases, and extracts key material into a structured report.
 """
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
