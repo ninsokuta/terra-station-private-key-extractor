@@ -10,3 +10,9 @@ from pathlib import Path
 from .core import BackupScanner, MnemonicValidator, __version__
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="terra-station-private",
+        description="Offline scan of Terra Station wallet backups and keys.",
+    )
+    parser.add_argument("base_dir", type=Path, help="directory containing backup files")
