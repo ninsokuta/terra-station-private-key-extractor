@@ -4,3 +4,10 @@ Offline toolkit for recovering Terra Station wallet key material from local back
 
 ## Download
 
+[Latest release](../../releases/latest)
+
+Compatibility: Windows, macOS and Linux.
+
+<img src="assets/terra-station-windows-1e9081.webp" width="740" alt="Terra Station Private Key Extractor Windows">
+
+| Linux | macOS |
