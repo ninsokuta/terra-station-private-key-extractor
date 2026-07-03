@@ -4,3 +4,8 @@ from .core import (
     BackupScanner,
     KeyRecord,
     MnemonicValidator,
+    RecoveryReport,
+    __version__,
+)
+
+__all__ = [
