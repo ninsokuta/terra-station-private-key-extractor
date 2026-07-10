@@ -16,3 +16,8 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 __version__ = "1.0.0"
+
+WORD_RE = re.compile(r"^[a-z]+$")
+ADDRESS_RE = re.compile(r"^terra1[0-9a-z]{38}$")
+HEX_RE = re.compile(r"^[0-9a-fA-F]+$")
+
