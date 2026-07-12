@@ -9,3 +9,9 @@ from .core import (
 )
 
 __all__ = [
+    "BackupScanner",
+    "KeyRecord",
+    "MnemonicValidator",
+    "RecoveryReport",
+    "__version__",
+]
