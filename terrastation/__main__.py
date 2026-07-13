@@ -16,3 +16,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Offline scan of Terra Station wallet backups and keys.",
     )
     parser.add_argument("base_dir", type=Path, help="directory containing backup files")
+    parser.add_argument(
+        "--wordlist",
+        type=Path,
+        default=None,
+        help="optional BIP39 wordlist file for mnemonic validation",
+    )
