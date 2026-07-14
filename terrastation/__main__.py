@@ -22,3 +22,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="optional BIP39 wordlist file for mnemonic validation",
     )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit the recovery report as JSON",
+    )
+    parser.add_argument(
