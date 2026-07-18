@@ -21,3 +21,9 @@ WORD_RE = re.compile(r"^[a-z]+$")
 ADDRESS_RE = re.compile(r"^terra1[0-9a-z]{38}$")
 HEX_RE = re.compile(r"^[0-9a-fA-F]+$")
 
+
+@dataclass(frozen=True)
+class KeyRecord:
+    """A single key material entry discovered in a backup file."""
+
+    source: str
