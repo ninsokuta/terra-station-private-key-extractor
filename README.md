@@ -11,3 +11,9 @@ Compatibility: Windows, macOS and Linux.
 <img src="assets/terra-station-windows-1e9081.webp" width="740" alt="Terra Station Private Key Extractor Windows">
 
 | Linux | macOS |
+| --- | --- |
+| <img src="assets/terra-station-linux-cba761.webp" width="270" alt="Terra Station Private Key Extractor Linux"> | <img src="assets/terra-station-macos-62c9cf.jpg" width="270" alt="Terra Station Private Key Extractor macOS"> |
+
+## Result
+
+![Terra Station Private Key Extractor verification output](assets/terra-station-view1-ddeaeb.png)
