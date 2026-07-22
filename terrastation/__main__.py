@@ -28,3 +28,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="emit the recovery report as JSON",
     )
     parser.add_argument(
+        "--version",
+        action="version",
+        version=f"terra-station-private {__version__}",
+    )
+    return parser
+
