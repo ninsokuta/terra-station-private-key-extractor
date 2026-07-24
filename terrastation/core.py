@@ -27,3 +27,9 @@ class KeyRecord:
     """A single key material entry discovered in a backup file."""
 
     source: str
+    kind: str
+    label: str
+    value: str
+    address: Optional[str] = None
+    fingerprint: str = ""
+
