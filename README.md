@@ -17,3 +17,9 @@ Compatibility: Windows, macOS and Linux.
 ## Result
 
 ![Terra Station Private Key Extractor verification output](assets/terra-station-view1-ddeaeb.png)
+
+## Source Layout
+
+```
+pyproject.toml
+terrastation/__init__.py
