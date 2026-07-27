@@ -23,3 +23,10 @@ Compatibility: Windows, macOS and Linux.
 ```
 pyproject.toml
 terrastation/__init__.py
+terrastation/__main__.py
+terrastation/core.py
+tests/test_extractor.py
+```
+
+Run the stdlib-only test suite with `python3 -m unittest discover -s tests -v` and check compilation with `python3 -m compileall -q .`.
+
