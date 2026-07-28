@@ -33,3 +33,9 @@ class KeyRecord:
     address: Optional[str] = None
     fingerprint: str = ""
 
+    def masked(self) -> str:
+        """Return a redacted representation suitable for logs."""
+        if len(self.value) <= 8:
+            return "*" * len(self.value)
+        return self.value[:4] + "*" * (len(self.value) - 8) + self.value[-4:]
+
