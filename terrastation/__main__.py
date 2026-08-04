@@ -34,3 +34,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     return parser
 
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    validator = None
+    if args.wordlist is not None:
+        try:
