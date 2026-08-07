@@ -40,3 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     validator = None
     if args.wordlist is not None:
         try:
+            validator = MnemonicValidator.from_file(args.wordlist)
+        except (OSError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+    try:
+        scanner = BackupScanner(args.base_dir, validator=validator)
