@@ -10,3 +10,9 @@ import unittest
 from pathlib import Path
 
 from terrastation.core import BackupScanner, MnemonicValidator
+
+SAMPLE_WORDS = [
+    "abandon", "ability", "able", "about", "above", "absent",
+    "absorb", "abstract", "absurd", "abuse", "access", "accident",
+    "account", "accuse", "achieve", "acid", "acoustic", "acquire",
+    "across", "act", "action", "actor", "actress", "actual",
