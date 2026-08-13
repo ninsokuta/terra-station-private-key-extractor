@@ -16,3 +16,9 @@ SAMPLE_WORDS = [
     "absorb", "abstract", "absurd", "abuse", "access", "accident",
     "account", "accuse", "achieve", "acid", "acoustic", "acquire",
     "across", "act", "action", "actor", "actress", "actual",
+]
+
+
+class MnemonicValidatorTests(unittest.TestCase):
+    def test_validates_word_count_and_membership(self) -> None:
+        validator = MnemonicValidator(SAMPLE_WORDS)
