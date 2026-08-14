@@ -22,3 +22,9 @@ SAMPLE_WORDS = [
 class MnemonicValidatorTests(unittest.TestCase):
     def test_validates_word_count_and_membership(self) -> None:
         validator = MnemonicValidator(SAMPLE_WORDS)
+        phrase = " ".join(SAMPLE_WORDS[:12])
+        ok, reason = validator.validate(phrase)
+        self.assertTrue(ok)
+        self.assertEqual(reason, "valid")
+        bad_ok, bad_reason = validator.validate("abandon " * 11 + "notaword")
+        self.assertFalse(bad_ok)
