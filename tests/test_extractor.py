@@ -28,3 +28,9 @@ class MnemonicValidatorTests(unittest.TestCase):
         self.assertEqual(reason, "valid")
         bad_ok, bad_reason = validator.validate("abandon " * 11 + "notaword")
         self.assertFalse(bad_ok)
+        self.assertIn("not in wordlist", bad_reason)
+        self.assertEqual(validator.checksum(phrase), hashlib.sha256(phrase.encode()).hexdigest()[:16])
+
+
+class BackupScannerTests(unittest.TestCase):
+    def test_scans_json_backup_and_masks_values(self) -> None:
