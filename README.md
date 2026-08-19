@@ -30,3 +30,9 @@ tests/test_extractor.py
 
 Run the stdlib-only test suite with `python3 -m unittest discover -s tests -v` and check compilation with `python3 -m compileall -q .`.
 
+<details>
+<summary>Extra output</summary>
+
+The extractor prints a per-file scan summary and a final verification line for each recovered mnemonic. Pass `--verbose` to include the matched word indices and the checksum status of every candidate phrase. Exit codes distinguish a clean scan, a scan with rejected candidates, and an unreadable input path, so the tool can be chained in simple shell scripts.
+
+</details>
