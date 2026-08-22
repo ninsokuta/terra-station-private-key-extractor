@@ -39,3 +39,9 @@ class KeyRecord:
             return "*" * len(self.value)
         return self.value[:4] + "*" * (len(self.value) - 8) + self.value[-4:]
 
+
+@dataclass
+class RecoveryReport:
+    """Aggregated results from scanning one or more backup files."""
+
+    records: List[KeyRecord] = field(default_factory=list)
