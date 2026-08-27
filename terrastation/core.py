@@ -45,3 +45,9 @@ class RecoveryReport:
     """Aggregated results from scanning one or more backup files."""
 
     records: List[KeyRecord] = field(default_factory=list)
+    warnings: List[str] = field(default_factory=list)
+    files_scanned: int = 0
+
+    def add(self, record: KeyRecord) -> None:
+        self.records.append(record)
+
