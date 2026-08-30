@@ -46,3 +46,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     try:
         scanner = BackupScanner(args.base_dir, validator=validator)
+        report = scanner.scan()
+    except FileNotFoundError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(report.to_dict(), indent=2, sort_keys=True))
