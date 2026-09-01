@@ -52,3 +52,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.json:
         print(json.dumps(report.to_dict(), indent=2, sort_keys=True))
+    else:
+        print(f"files scanned: {report.files_scanned}")
+        print(f"records found: {len(report.records)}")
+        for record in report.records:
+            print(f"- {record.kind} {record.label} [{record.fingerprint}] {record.masked()}")
+        for warning in report.warnings:
