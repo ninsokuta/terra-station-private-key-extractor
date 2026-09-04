@@ -58,3 +58,9 @@ def main(argv: list[str] | None = None) -> int:
         for record in report.records:
             print(f"- {record.kind} {record.label} [{record.fingerprint}] {record.masked()}")
         for warning in report.warnings:
+            print(f"warning: {warning}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
