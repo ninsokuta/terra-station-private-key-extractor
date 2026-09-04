@@ -51,3 +51,9 @@ class RecoveryReport:
     def add(self, record: KeyRecord) -> None:
         self.records.append(record)
 
+    def warn(self, message: str) -> None:
+        self.warnings.append(message)
+
+    def by_kind(self) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        for record in self.records:
