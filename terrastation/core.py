@@ -57,3 +57,8 @@ class RecoveryReport:
     def by_kind(self) -> Dict[str, int]:
         counts: Dict[str, int] = {}
         for record in self.records:
+            counts[record.kind] = counts.get(record.kind, 0) + 1
+        return counts
+
+    def to_dict(self) -> Dict[str, object]:
+        return {
