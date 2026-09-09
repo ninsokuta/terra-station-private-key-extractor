@@ -62,3 +62,9 @@ class RecoveryReport:
 
     def to_dict(self) -> Dict[str, object]:
         return {
+            "files_scanned": self.files_scanned,
+            "record_count": len(self.records),
+            "kinds": self.by_kind(),
+            "warnings": list(self.warnings),
+            "records": [
+                {
