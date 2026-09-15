@@ -68,3 +68,9 @@ class RecoveryReport:
             "warnings": list(self.warnings),
             "records": [
                 {
+                    "source": r.source,
+                    "kind": r.kind,
+                    "label": r.label,
+                    "value": r.masked(),
+                    "address": r.address,
+                    "fingerprint": r.fingerprint,
