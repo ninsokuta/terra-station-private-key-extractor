@@ -74,3 +74,9 @@ class RecoveryReport:
                     "value": r.masked(),
                     "address": r.address,
                     "fingerprint": r.fingerprint,
+                }
+                for r in self.records
+            ],
+        }
+
+
