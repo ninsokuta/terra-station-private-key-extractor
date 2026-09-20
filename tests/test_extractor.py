@@ -34,3 +34,10 @@ class MnemonicValidatorTests(unittest.TestCase):
 
 class BackupScannerTests(unittest.TestCase):
     def test_scans_json_backup_and_masks_values(self) -> None:
+        raw_key = bytes(range(32))
+        hex_key = raw_key.hex()
+        encoded_key = base64.b64encode(raw_key).decode("ascii")
+        address = "terra1" + "a" * 38
+        payload = {
+            "wallets": [
+                {
