@@ -80,3 +80,9 @@ class RecoveryReport:
         }
 
 
+class MnemonicValidator:
+    """Validate BIP39 mnemonic phrases using a supplied wordlist.
+
+    The full BIP39 wordlist is intentionally not embedded in source. Callers
+    provide a wordlist path (one word per line) or a compact set of words.
+    """
