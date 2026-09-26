@@ -41,3 +41,9 @@ class BackupScannerTests(unittest.TestCase):
         payload = {
             "wallets": [
                 {
+                    "name": "primary",
+                    "address": address,
+                    "seed_phrase": " ".join(SAMPLE_WORDS[:12]),
+                    "key_material": hex_key,
+                },
+                {
