@@ -53,3 +53,9 @@ class BackupScannerTests(unittest.TestCase):
             ]
         }
         with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "backup.json").write_text(json.dumps(payload), encoding="utf-8")
+            validator = MnemonicValidator(SAMPLE_WORDS)
+            report = BackupScanner(base, validator=validator).scan()
+        self.assertEqual(report.files_scanned, 1)
+        self.assertEqual(report.warnings, [])
