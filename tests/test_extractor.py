@@ -47,3 +47,9 @@ class BackupScannerTests(unittest.TestCase):
                     "key_material": hex_key,
                 },
                 {
+                    "name": "secondary",
+                    "asset_key": encoded_key,
+                },
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmp:
