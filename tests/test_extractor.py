@@ -59,3 +59,9 @@ class BackupScannerTests(unittest.TestCase):
             report = BackupScanner(base, validator=validator).scan()
         self.assertEqual(report.files_scanned, 1)
         self.assertEqual(report.warnings, [])
+        kinds = report.by_kind()
+        self.assertEqual(kinds.get("mnemonic"), 1)
+        self.assertEqual(kinds.get("hex_key"), 1)
+        self.assertEqual(kinds.get("base64_key"), 1)
+        for record in report.records:
+            self.assertIn("*", record.masked())
