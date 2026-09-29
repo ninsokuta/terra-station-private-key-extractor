@@ -65,3 +65,9 @@ class BackupScannerTests(unittest.TestCase):
         self.assertEqual(kinds.get("base64_key"), 1)
         for record in report.records:
             self.assertIn("*", record.masked())
+            self.assertNotEqual(record.masked(), record.value)
+        self.assertEqual(len(report.to_dict()["records"]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
