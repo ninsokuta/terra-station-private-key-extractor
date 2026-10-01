@@ -98,3 +98,8 @@ class MnemonicValidator:
     def from_file(cls, path: Path) -> "MnemonicValidator":
         path = Path(path)
         if not path.is_file():
+            raise FileNotFoundError(f"wordlist not found: {path}")
+        lines = path.read_text(encoding="utf-8").splitlines()
+        return cls(lines)
+
+    def normalize(self, phrase: str) -> List[str]:
