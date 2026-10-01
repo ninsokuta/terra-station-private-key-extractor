@@ -86,3 +86,9 @@ class MnemonicValidator:
     The full BIP39 wordlist is intentionally not embedded in source. Callers
     provide a wordlist path (one word per line) or a compact set of words.
     """
+
+    VALID_LENGTHS = (12, 15, 18, 21, 24)
+
+    def __init__(self, words: Iterable[str]) -> None:
+        self._words = {w.strip().lower() for w in words if w.strip()}
+        if not self._words:
