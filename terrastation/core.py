@@ -92,3 +92,9 @@ class MnemonicValidator:
     def __init__(self, words: Iterable[str]) -> None:
         self._words = {w.strip().lower() for w in words if w.strip()}
         if not self._words:
+            raise ValueError("wordlist must contain at least one word")
+
+    @classmethod
+    def from_file(cls, path: Path) -> "MnemonicValidator":
+        path = Path(path)
+        if not path.is_file():
