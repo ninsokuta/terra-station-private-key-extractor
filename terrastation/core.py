@@ -103,3 +103,9 @@ class MnemonicValidator:
         return cls(lines)
 
     def normalize(self, phrase: str) -> List[str]:
+        return [part for part in phrase.strip().lower().split() if part]
+
+    def validate(self, phrase: str) -> Tuple[bool, str]:
+        words = self.normalize(phrase)
+        if len(words) not in self.VALID_LENGTHS:
+            return False, f"invalid word count: {len(words)}"
