@@ -109,3 +109,9 @@ class MnemonicValidator:
         words = self.normalize(phrase)
         if len(words) not in self.VALID_LENGTHS:
             return False, f"invalid word count: {len(words)}"
+        for word in words:
+            if not WORD_RE.match(word):
+                return False, f"invalid word characters: {word}"
+            if word not in self._words:
+                return False, f"word not in wordlist: {word}"
+        return True, "valid"
