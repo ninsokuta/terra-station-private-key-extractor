@@ -115,3 +115,9 @@ class MnemonicValidator:
             if word not in self._words:
                 return False, f"word not in wordlist: {word}"
         return True, "valid"
+
+    def checksum(self, phrase: str) -> str:
+        """Derive a deterministic fingerprint for a normalized phrase."""
+        normalized = " ".join(self.normalize(phrase))
+        return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
+
