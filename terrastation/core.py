@@ -121,3 +121,9 @@ class MnemonicValidator:
         normalized = " ".join(self.normalize(phrase))
         return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
 
+
+class BackupScanner:
+    """Scan backup files under a base directory and extract key records."""
+
+    KEY_FIELDS = (
+        "mnemonic",
