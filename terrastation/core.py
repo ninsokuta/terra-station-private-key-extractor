@@ -127,3 +127,9 @@ class BackupScanner:
 
     KEY_FIELDS = (
         "mnemonic",
+        "seed",
+        "seed_phrase",
+        "recovery_phrase",
+        "key_material",
+        "key",
+        "asset_key",
