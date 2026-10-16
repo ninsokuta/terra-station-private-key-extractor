@@ -133,3 +133,8 @@ class BackupScanner:
         "key_material",
         "key",
         "asset_key",
+    )
+    ADDRESS_FIELDS = ("address", "terra_address", "wallet_address")
+    LABEL_FIELDS = ("name", "label", "wallet", "id")
+
+    def __init__(
