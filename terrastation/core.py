@@ -138,3 +138,9 @@ class BackupScanner:
     LABEL_FIELDS = ("name", "label", "wallet", "id")
 
     def __init__(
+        self,
+        base_dir: Path,
+        validator: Optional[MnemonicValidator] = None,
+        max_bytes: int = 2_000_000,
+    ) -> None:
+        self.base_dir = Path(base_dir)
