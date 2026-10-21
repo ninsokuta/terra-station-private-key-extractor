@@ -144,3 +144,9 @@ class BackupScanner:
         max_bytes: int = 2_000_000,
     ) -> None:
         self.base_dir = Path(base_dir)
+        self.validator = validator
+        self.max_bytes = max_bytes
+
+    def discover(self) -> List[Path]:
+        if not self.base_dir.is_dir():
+            raise FileNotFoundError(f"base directory not found: {self.base_dir}")
