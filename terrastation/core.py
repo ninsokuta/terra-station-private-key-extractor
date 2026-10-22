@@ -150,3 +150,9 @@ class BackupScanner:
     def discover(self) -> List[Path]:
         if not self.base_dir.is_dir():
             raise FileNotFoundError(f"base directory not found: {self.base_dir}")
+        found: List[Path] = []
+        for path in sorted(self.base_dir.rglob("*")):
+            if path.is_file() and path.suffix.lower() in {".json", ".txt", ".backup"}:
+                found.append(path)
+        return found
+
