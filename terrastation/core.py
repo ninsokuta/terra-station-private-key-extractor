@@ -156,3 +156,9 @@ class BackupScanner:
                 found.append(path)
         return found
 
+    def scan(self) -> RecoveryReport:
+        report = RecoveryReport()
+        for path in self.discover():
+            self._scan_file(path, report)
+        return report
+
