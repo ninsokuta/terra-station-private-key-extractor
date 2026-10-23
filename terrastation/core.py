@@ -162,3 +162,9 @@ class BackupScanner:
             self._scan_file(path, report)
         return report
 
+    def _scan_file(self, path: Path, report: RecoveryReport) -> None:
+        try:
+            raw = path.read_bytes()
+        except OSError as exc:
+            report.warn(f"unreadable file {path.name}: {exc}")
+            return
