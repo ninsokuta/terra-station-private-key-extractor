@@ -168,3 +168,9 @@ class BackupScanner:
         except OSError as exc:
             report.warn(f"unreadable file {path.name}: {exc}")
             return
+        if len(raw) > self.max_bytes:
+            report.warn(f"skipped oversized file: {path.name}")
+            return
+        report.files_scanned += 1
+        text = raw.decode("utf-8", errors="replace")
+        if path.suffix.lower() == ".json":
