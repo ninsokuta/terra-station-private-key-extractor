@@ -174,3 +174,8 @@ class BackupScanner:
         report.files_scanned += 1
         text = raw.decode("utf-8", errors="replace")
         if path.suffix.lower() == ".json":
+            self._scan_json(path, text, report)
+        else:
+            self._scan_text(path, text, report)
+
+    def _scan_json(self, path: Path, text: str, report: RecoveryReport) -> None:
