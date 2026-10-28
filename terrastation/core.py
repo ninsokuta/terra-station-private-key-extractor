@@ -179,3 +179,9 @@ class BackupScanner:
             self._scan_text(path, text, report)
 
     def _scan_json(self, path: Path, text: str, report: RecoveryReport) -> None:
+        try:
+            payload = json.loads(text)
+        except json.JSONDecodeError as exc:
+            report.warn(f"invalid JSON in {path.name}: {exc.msg}")
+            return
+        for label, item in self._walk(payload):
