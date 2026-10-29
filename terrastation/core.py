@@ -185,3 +185,9 @@ class BackupScanner:
             report.warn(f"invalid JSON in {path.name}: {exc.msg}")
             return
         for label, item in self._walk(payload):
+            self._extract_from_mapping(path, label, item, report)
+
+    def _walk(self, payload: object, prefix: str = "root") -> Iterable[Tuple[str, Dict[str, object]]]:
+        if isinstance(payload, dict):
+            yield prefix, payload
+            for key, value in payload.items():
