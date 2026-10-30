@@ -191,3 +191,9 @@ class BackupScanner:
         if isinstance(payload, dict):
             yield prefix, payload
             for key, value in payload.items():
+                yield from self._walk(value, f"{prefix}.{key}")
+        elif isinstance(payload, list):
+            for index, value in enumerate(payload):
+                yield from self._walk(value, f"{prefix}[{index}]")
+
+    def _extract_from_mapping(
