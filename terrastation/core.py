@@ -197,3 +197,9 @@ class BackupScanner:
                 yield from self._walk(value, f"{prefix}[{index}]")
 
     def _extract_from_mapping(
+        self,
+        path: Path,
+        label: str,
+        item: Dict[str, object],
+        report: RecoveryReport,
+    ) -> None:
