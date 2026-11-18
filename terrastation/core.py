@@ -203,3 +203,9 @@ class BackupScanner:
         item: Dict[str, object],
         report: RecoveryReport,
     ) -> None:
+        address = self._first_string(item, self.ADDRESS_FIELDS)
+        name = self._first_string(item, self.LABEL_FIELDS) or label
+        for field_name in self.KEY_FIELDS:
+            value = item.get(field_name)
+            if not isinstance(value, str) or not value.strip():
+                continue
