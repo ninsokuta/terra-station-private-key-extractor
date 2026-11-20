@@ -209,3 +209,9 @@ class BackupScanner:
             value = item.get(field_name)
             if not isinstance(value, str) or not value.strip():
                 continue
+            self._record_value(path, name, field_name, value, address, report)
+
+    def _scan_text(self, path: Path, text: str, report: RecoveryReport) -> None:
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
