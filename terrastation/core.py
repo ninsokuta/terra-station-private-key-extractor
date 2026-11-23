@@ -220,3 +220,9 @@ class BackupScanner:
                 key, value = stripped.split("=", 1)
                 field_name = key.strip().lower()
                 if field_name in self.KEY_FIELDS:
+                    self._record_value(path, f"line {line_no}", field_name, value.strip(), None, report)
+                continue
+            self._record_value(path, f"line {line_no}", "mnemonic", stripped, None, report)
+
+    def _record_value(
+        self,
