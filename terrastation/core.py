@@ -215,3 +215,8 @@ class BackupScanner:
         for line_no, line in enumerate(text.splitlines(), start=1):
             stripped = line.strip()
             if not stripped or stripped.startswith("#"):
+                continue
+            if "=" in stripped:
+                key, value = stripped.split("=", 1)
+                field_name = key.strip().lower()
+                if field_name in self.KEY_FIELDS:
