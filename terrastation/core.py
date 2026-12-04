@@ -226,3 +226,9 @@ class BackupScanner:
 
     def _record_value(
         self,
+        path: Path,
+        label: str,
+        field_name: str,
+        value: str,
+        address: Optional[str],
+        report: RecoveryReport,
