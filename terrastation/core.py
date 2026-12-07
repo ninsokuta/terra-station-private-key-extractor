@@ -238,3 +238,9 @@ class BackupScanner:
             report.warn(f"unrecognized value in {path.name} ({label})")
             return
         if kind == "mnemonic" and self.validator is not None:
+            ok, reason = self.validator.validate(normalized)
+            if not ok:
+                report.warn(f"mnemonic rejected in {path.name} ({label}): {reason}")
+                return
+        if address is not None and not ADDRESS_RE.match(address):
+            report.warn(f"address format warning in {path.name}: {address}")
