@@ -232,3 +232,9 @@ class BackupScanner:
         value: str,
         address: Optional[str],
         report: RecoveryReport,
+    ) -> None:
+        kind, normalized = self._classify(value)
+        if kind == "unknown":
+            report.warn(f"unrecognized value in {path.name} ({label})")
+            return
+        if kind == "mnemonic" and self.validator is not None:
