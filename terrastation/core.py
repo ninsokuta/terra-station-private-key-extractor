@@ -250,3 +250,9 @@ class BackupScanner:
             KeyRecord(
                 source=path.name,
                 kind=kind,
+                label=f"{label}:{field_name}",
+                value=normalized,
+                address=address,
+                fingerprint=fingerprint,
+            )
+        )
