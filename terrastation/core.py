@@ -244,3 +244,9 @@ class BackupScanner:
                 return
         if address is not None and not ADDRESS_RE.match(address):
             report.warn(f"address format warning in {path.name}: {address}")
+            address = None
+        fingerprint = hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
+        report.add(
+            KeyRecord(
+                source=path.name,
+                kind=kind,
