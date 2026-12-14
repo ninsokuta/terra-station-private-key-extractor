@@ -256,3 +256,8 @@ class BackupScanner:
                 fingerprint=fingerprint,
             )
         )
+
+    def _classify(self, value: str) -> Tuple[str, str]:
+        cleaned = value.strip()
+        words = cleaned.lower().split()
+        if len(words) in MnemonicValidator.VALID_LENGTHS and all(WORD_RE.match(w) for w in words):
