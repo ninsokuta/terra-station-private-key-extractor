@@ -261,3 +261,9 @@ class BackupScanner:
         cleaned = value.strip()
         words = cleaned.lower().split()
         if len(words) in MnemonicValidator.VALID_LENGTHS and all(WORD_RE.match(w) for w in words):
+            return "mnemonic", " ".join(words)
+        if HEX_RE.match(cleaned) and len(cleaned) in (64, 128):
+            return "hex_key", cleaned.lower()
+        try:
+            decoded = base64.b64decode(cleaned, validate=True)
+        except (ValueError, base64.binascii.Error):
