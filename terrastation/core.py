@@ -267,3 +267,9 @@ class BackupScanner:
         try:
             decoded = base64.b64decode(cleaned, validate=True)
         except (ValueError, base64.binascii.Error):
+            decoded = b""
+        if len(decoded) in (32, 64):
+            return "base64_key", cleaned
+        return "unknown", cleaned
+
+    @staticmethod
