@@ -273,3 +273,9 @@ class BackupScanner:
         return "unknown", cleaned
 
     @staticmethod
+    def _first_string(item: Dict[str, object], fields: Sequence[str]) -> Optional[str]:
+        for name in fields:
+            value = item.get(name)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+        return None
